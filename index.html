@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio — Iblin Saavedra</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:       #f9a8c9;
+      --rose-dark:  #e879a0;
+      --rose-deep:  #c0507a;
+      --blush:      #fde8f0;
+      --cream:      #fff6f9;
+      --lilac:      #e8d5f5;
+      --lilac-deep: #b88fd4;
+      --text:       #3d2035;
+      --muted:      #8a6070;
+      --white:      #ffffff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* WATERMARK — only visible as subtle fixed stamp */
+    body::after {
+      content: 'NOOBZERO';
+      position: fixed;
+      bottom: 16px;
+      right: 20px;
+      font-size: .6rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: rgba(192,80,122,.15);
+      pointer-events: none;
+      z-index: 9999;
+      text-transform: uppercase;
+    }
+
+    /* NOISE */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* BLOBS */
+    .blob { position:fixed; border-radius:50%; filter:blur(80px); opacity:.32; pointer-events:none; z-index:0; animation:drift 12s ease-in-out infinite alternate; }
+    .blob1 { width:500px; height:500px; background:var(--rose);    top:-150px;   left:-150px; }
+    .blob2 { width:400px; height:400px; background:var(--lilac);   bottom:-100px; right:-100px; animation-delay:-4s; }
+    .blob3 { width:300px; height:300px; background:#fbc2d4;        top:40%;      left:60%;    animation-delay:-8s; }
+    @keyframes drift { from{transform:translate(0,0) scale(1)} to{transform:translate(30px,20px) scale(1.06)} }
+
+    /* NAV */
+    nav {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:1.1rem 3rem;
+      background:rgba(255,246,249,.75); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(249,168,201,.3);
+    }
+    .nav-logo { font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--rose-deep); }
+    .nav-links { display:flex; gap:1.8rem; list-style:none; }
+    .nav-links a { font-size:.82rem; font-weight:500; color:var(--muted); text-decoration:none; letter-spacing:.06em; text-transform:uppercase; transition:color .2s; }
+    .nav-links a:hover { color:var(--rose-dark); }
+
+    /* WRAPPERS */
+    .section-wrap { position:relative; z-index:1; padding:6rem 2rem; max-width:1100px; margin:0 auto; }
+
+    /* HERO */
+    #hero {
+      min-height:100vh; display:flex; align-items:center; gap:4rem; flex-wrap:wrap;
+      padding-top:8rem; padding-bottom:4rem;
+      position:relative; z-index:1; max-width:1100px; margin:0 auto; padding-left:2rem; padding-right:2rem;
+    }
+    .hero-text { flex:1; min-width:280px; }
+    .hero-tag { display:inline-block; background:var(--rose); color:var(--rose-deep); font-size:.73rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:.35rem 1rem; border-radius:100px; margin-bottom:1.5rem; animation:fadeUp .6s ease both; }
+    h1 { font-family:'Playfair Display',serif; font-size:clamp(2.8rem,6vw,4.8rem); line-height:1.08; animation:fadeUp .7s .1s ease both; }
+    h1 em { color:var(--rose-dark); font-style:italic; }
+    .hero-sub { margin-top:1.2rem; font-size:1rem; color:var(--muted); line-height:1.75; max-width:480px; animation:fadeUp .7s .2s ease both; }
+    .hero-cta { margin-top:2.4rem; display:flex; gap:1rem; flex-wrap:wrap; animation:fadeUp .7s .3s ease both; }
+    .btn-primary { background:linear-gradient(135deg,var(--rose-dark),var(--rose-deep)); color:#fff; border:none; padding:.85rem 2rem; border-radius:100px; font-size:.88rem; font-weight:600; cursor:pointer; text-decoration:none; transition:transform .2s,box-shadow .2s; box-shadow:0 6px 20px rgba(200,80,120,.3); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(200,80,120,.4); }
+
+    .hero-avatar { flex:0 0 300px; display:flex; justify-content:center; animation:fadeUp .8s .15s ease both; }
+    .avatar-ring { width:260px; height:260px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--lilac)); display:flex; align-items:center; justify-content:center; box-shadow:0 20px 60px rgba(232,121,160,.3); animation:float 5s ease-in-out infinite; }
+    .avatar-inner { width:232px; height:232px; border-radius:50%; background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:4.5rem; }
+    .avatar-name { font-family:'Playfair Display',serif; font-size:.9rem; color:var(--rose-deep); margin-top:.3rem; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+    /* TITLES */
+    .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,4vw,2.6rem); color:var(--text); margin-bottom:.4rem; }
+    .section-title em { color:var(--rose-dark); font-style:italic; }
+    .section-sub { color:var(--muted); font-size:.93rem; max-width:560px; line-height:1.7; margin-bottom:2.5rem; }
+    .pill-label { display:inline-block; background:var(--blush); color:var(--rose-deep); font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.28rem .85rem; border-radius:100px; margin-bottom:.9rem; }
+    .dot-row { display:flex; gap:.5rem; margin-bottom:1.3rem; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--rose); }
+    .dot:nth-child(2){ background:var(--lilac-deep); }
+    .dot:nth-child(3){ background:var(--rose-dark); }
+
+    /* ABOUT */
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; background:linear-gradient(135deg,rgba(249,168,201,.13),rgba(232,213,245,.13)); border-radius:2rem; padding:4rem 3rem; }
+    .about-stats { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+    .stat-card { background:var(--white); border:1px solid rgba(249,168,201,.4); border-radius:1.2rem; padding:1.5rem; text-align:center; box-shadow:0 4px 16px rgba(232,121,160,.07); transition:transform .2s,box-shadow .2s; }
+    .stat-card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(232,121,160,.14); }
+    .stat-num { font-family:'Playfair Display',serif; font-size:1.9rem; color:var(--rose-dark); }
+    .stat-lbl { font-size:.78rem; color:var(--muted); margin-top:.2rem; }
+
+    /* DOCUMENT CARDS */
+    .doc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:1.8rem; }
+    .doc-card { background:var(--white); border:1px solid rgba(249,168,201,.35); border-radius:1.4rem; overflow:hidden; transition:transform .22s,box-shadow .22s; box-shadow:0 4px 18px rgba(232,121,160,.07); }
+    .doc-card:hover { transform:translateY(-5px); box-shadow:0 16px 40px rgba(232,121,160,.15); }
+    .doc-header { padding:1.5rem 1.8rem; color:#fff; }
+    .doc-header.pink    { background:linear-gradient(135deg,var(--rose-dark),var(--rose-deep)); }
+    .doc-header.purple  { background:linear-gradient(135deg,var(--lilac-deep),#8a60b0); }
+    .doc-header.berry   { background:linear-gradient(135deg,#d4879e,#c0507a); }
+    .doc-header.violet  { background:linear-gradient(135deg,#c879c8,#8a3a8a); }
+    .doc-type { font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; opacity:.8; margin-bottom:.4rem; }
+    .doc-title { font-family:'Playfair Display',serif; font-size:1.2rem; line-height:1.3; }
+    .doc-meta { font-size:.76rem; opacity:.75; margin-top:.5rem; }
+
+    .doc-body { padding:1.6rem 1.8rem; }
+    .doc-body > p { font-size:.88rem; color:var(--muted); line-height:1.72; margin-bottom:.8rem; }
+
+    .doc-toggle-btn { display:inline-flex; align-items:center; gap:.45rem; background:var(--blush); border:none; color:var(--rose-deep); font-size:.78rem; font-weight:700; padding:.5rem 1.05rem; border-radius:100px; cursor:pointer; margin-top:.8rem; transition:background .2s,color .2s; }
+    .doc-toggle-btn:hover { background:var(--rose-dark); color:#fff; }
+
+    .doc-full { display:none; margin-top:1.2rem; border-top:1px solid rgba(249,168,201,.3); padding-top:1.2rem; }
+    .doc-full.open { display:block; }
+    .doc-section { margin-bottom:1.1rem; }
+    .doc-section h4 { font-family:'Playfair Display',serif; font-size:.97rem; color:var(--rose-deep); margin-bottom:.35rem; }
+    .doc-section p, .doc-section li { font-size:.84rem; color:var(--muted); line-height:1.72; }
+    .doc-section ul { padding-left:1.2rem; }
+    .doc-section li { margin-bottom:.28rem; }
+    code { background:var(--blush); padding:.1em .4em; border-radius:.3em; font-size:.82em; color:var(--rose-deep); }
+
+    /* SKILLS */
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:1.1rem; }
+    .skill-pill { background:var(--white); border:1.5px solid rgba(249,168,201,.4); border-radius:1rem; padding:1.2rem 1.4rem; display:flex; align-items:center; gap:1rem; transition:transform .2s,border-color .2s; }
+    .skill-pill:hover { transform:translateY(-3px); border-color:var(--rose-dark); }
+    .skill-icon { font-size:1.5rem; flex-shrink:0; }
+    .sk-name { font-weight:600; font-size:.88rem; color:var(--text); }
+    .sk-lvl { font-size:.74rem; color:var(--muted); }
+    .skill-bar-wrap { height:4px; background:var(--blush); border-radius:100px; margin-top:.4rem; overflow:hidden; }
+    .skill-bar { height:100%; background:linear-gradient(90deg,var(--rose-dark),var(--lilac-deep)); border-radius:100px; animation:growBar 1.2s ease both; }
+    @keyframes growBar { from{width:0 !important} }
+
+    /* FOOTER */
+    footer { text-align:center; padding:2.5rem 1rem 3rem; font-size:.8rem; color:var(--muted); position:relative; z-index:1; }
+
+    /* RESPONSIVE */
+    @media(max-width:720px){
+      nav { padding:1rem 1.5rem; }
+      .nav-links { display:none; }
+      #hero { flex-direction:column; text-align:center; gap:2rem; }
+      .hero-sub { margin:1rem auto 0; }
+      .hero-cta { justify-content:center; }
+      .about-grid { grid-template-columns:1fr; padding:2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Iblin Saavedra ✦</div>
+  <ul class="nav-links">
+    <li><a href="#about">Acerca de</a></li>
+    <li><a href="#documentos">Documentos</a></li>
+    <li><a href="#skills">Habilidades</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-tag">✿ Portafolio Académico 2025–2026</div>
+    <h1>Iblin <em>Saavedra</em></h1>
+    <p class="hero-sub">
+      Estudiante de <strong>Seguridad en Redes Inalámbricas</strong> · T.S. Ciberseguridad · Grupo CS 4-2 · Prof. Esteban Baker
+    </p>
+    <div class="hero-cta">
+      <a href="#documentos" class="btn-primary">Ver Documentos</a>
+    </div>
+  </div>
+  <div class="hero-avatar">
+    <div class="avatar-ring">
+      <div class="avatar-inner">
+        <span>📡</span>
+        <span class="avatar-name">Iblin S.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about" style="padding-top:0;">
+  <div class="about-grid">
+    <div>
+      <div class="dot-row"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="pill-label">✦ Acerca de mí</div>
+      <h2 class="section-title">Aprendiendo a <em>conectar</em> el mundo</h2>
+      <p style="color:var(--muted);font-size:.93rem;line-height:1.78;margin-top:1rem;">
+        Soy Iblin Saavedra, estudiante de T.S. en Ciberseguridad. A lo largo de este curso he desarrollado competencias en análisis forense de redes, configuración de Access Points Huawei, seguridad WPA3, portales cautivos y análisis de tráfico con Wireshark desde la plataforma CyberDefenders.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">4</div><div class="stat-lbl">Trabajos entregados</div></div>
+      <div class="stat-card"><div class="stat-num">WPA3</div><div class="stat-lbl">Protocolo implementado</div></div>
+      <div class="stat-card"><div class="stat-num">Huawei</div><div class="stat-lbl">AirEngine5761-11</div></div>
+      <div class="stat-card"><div class="stat-num">2026</div><div class="stat-lbl">Año académico</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DOCUMENTOS -->
+<div class="section-wrap" id="documentos">
+  <div class="pill-label">✦ Evidencias académicas</div>
+  <h2 class="section-title">Mis <em>Documentos</em></h2>
+  <p class="section-sub">Actividades, parciales y evaluaciones del curso de Seguridad en Redes Inalámbricas.</p>
+
+  <div class="doc-grid">
+
+    <!-- ACTIVIDAD 8 -->
+    <div class="doc-card">
+      <div class="doc-header pink">
+        <div class="doc-type">Taller Evaluativo · Actividad N° 8</div>
+        <div class="doc-title">Análisis de Tráfico con Wireshark — Web Investigation CTF</div>
+        <div class="doc-meta">📍 CyberDefenders · Grupo CS 4-2 · Prof. Esteban Baker</div>
+      </div>
+      <div class="doc-body">
+        <p>Análisis forense de tráfico de red sobre un archivo <strong>.pcap</strong> del laboratorio Web Investigation de CyberDefenders. Se examinó un ataque real cuyo vector fue la red Wi-Fi.</p>
+        <p><strong>Herramienta:</strong> Wireshark &nbsp;·&nbsp; <strong>Plataforma:</strong> CyberDefenders</p>
+        <button class="doc-toggle-btn" onclick="toggle(this)">
+          <span>Ver contenido completo</span><span>▾</span>
+        </button>
+        <div class="doc-full">
+          <div class="doc-section">
+            <h4>Parte 1 — Identificación del atacante</h4>
+            <p>Usando <em>Statistics › Conversations</em> en Wireshark se identificó que la IP <strong>111.224.250.131</strong> generaba la mayor cantidad de solicitudes anómalas hacia el servidor <strong>73.124.22.98</strong>, con parámetros codificados propios de ataques automatizados.</p>
+          </div>
+          <div class="doc-section">
+            <h4>Parte 2 — Origen geográfico</h4>
+            <p>Mediante geolocalización (whatismyipaddress.com) se determinó que la IP pertenece a <strong>Shijiazhuang, provincia de Hebei, China</strong>. CyberDefenders confirmó el resultado.</p>
+          </div>
+          <div class="doc-section">
+            <h4>Parte 3 — Recurso explotado</h4>
+            <p>Con el filtro <code>http contains ".php"</code> se identificó que el endpoint <strong>/search.php</strong> recibió la mayoría de solicitudes maliciosas, siendo explotado mediante SQL Injection.</p>
+          </div>
+          <div class="doc-section">
+            <h4>Parte 7 — Enumeración de base de datos</h4>
+            <p>El atacante extrajo de forma progresiva: nombres de bases de datos, tablas desde <code>information_schema</code>, columnas sensibles (users, admin, credentials) y credenciales en texto claro.</p>
+          </div>
+          <div class="doc-section">
+            <h4>Partes 8-9 — Recursos accedidos</h4>
+            <ul>
+              <li><code>/index.html</code> — reconocimiento inicial</li>
+              <li><code>/contact.php</code>, <code>/faq.php</code> — exploración de recursos</li>
+              <li>Directorio de carga de archivos — explotado tras obtener credenciales (webshell PHP)</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h4>Conclusiones</h4>
+            <p>Se identificó al atacante por IP y geolocalización, se clasificó la técnica de SQL Injection, se documentó la exfiltración de credenciales y se detectó la carga de un <strong>webshell PHP</strong> como mecanismo de persistencia y control remoto. El análisis muestra cómo una sola vulnerabilidad puede escalar a ejecución remota de código.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PARCIAL II -->
+    <div class="doc-card">
+      <div class="doc-header purple">
+        <div class="doc-type">Evaluación Parcial · EID1032</div>
+        <div class="doc-title">Parcial II — AP Huawei AirEngine5761-11</div>
+        <div class="doc-meta">📅 01/04/2026 · Prof. Esteban Baker · Grupo CS 4-2</div>
+      </div>
+      <div class="doc-body">
+        <p>Configuración de infraestructura WiFi para institución hospitalaria: red institucional <strong>WPA3</strong> + red de invitados con portal cautivo, separadas por VLANs independientes.</p>
+        <p><strong>AP:</strong> Huawei AirEngine5761-11 &nbsp;·&nbsp; <strong>Admin:</strong> 192.168.1.1</p>
+        <button class="doc-toggle-btn" onclick="toggle(this)">
+          <span>Ver contenido completo</span><span>▾</span>
+        </button>
+        <div class="doc-full">
+          <div class="doc-section">
+            <h4>1. Configuración inicial del equipo</h4>
+            <p>Acceso al panel de administración web del AP Huawei (192.168.1.1) mediante conexión a la red <strong>HUAWEI-LeaderAP-6A80</strong>. Dispositivo identificado como <em>4422-7c92-6a80 (AirEngine5761-11)</em>.</p>
+          </div>
+          <div class="doc-section">
+            <h4>2. Red institucional — Parcial2</h4>
+            <ul>
+              <li>SSID: <strong>Parcial2</strong></li>
+              <li>Seguridad: <strong>WPA3</strong></li>
+              <li>VLAN de servicio: <strong>100</strong></li>
+              <li>Bandas: 2.4 GHz + 5 GHz (Radio1) + 5 GHz (Radio2)</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h4>3. Red de invitados</h4>
+            <ul>
+              <li>SSID: <strong>parcial para invitados</strong></li>
+              <li>Seguridad: <strong>Open + Portal Cautivo</strong></li>
+              <li>VLAN: <strong>101</strong> — aislada de la red institucional</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h4>4. Portal Cautivo</h4>
+            <p>Implementado con <strong>Built-in Portal Server</strong> en 192.168.1.1:8443. Usuario local <em>"invitado"</em> creado para autenticación. El portal solicita credenciales antes de permitir navegación a internet.</p>
+          </div>
+          <div class="doc-section">
+            <h4>5. Verificación y conclusiones</h4>
+            <p>Ambas redes quedaron activas y correctamente configuradas. La separación mediante VLANs garantiza que los invitados no puedan acceder a recursos de la red institucional, cumpliendo los principios básicos de seguridad en redes inalámbricas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EVALUACIÓN DIAGNÓSTICA -->
+    <div class="doc-card">
+      <div class="doc-header berry">
+        <div class="doc-type">Evaluación Diagnóstica</div>
+        <div class="doc-title">Diagnóstico Inicial — Seguridad en Redes Inalámbricas</div>
+        <div class="doc-meta">📋 Microsoft Forms · Enviada correctamente</div>
+      </div>
+      <div class="doc-body">
+        <p>Evaluación diagnóstica inicial completada a través de <strong>Microsoft Forms</strong>. Mide el conocimiento previo de la estudiante sobre redes inalámbricas, protocolos y seguridad al inicio del curso.</p>
+        <p><strong>Estado:</strong> ✓ Enviada &nbsp;·&nbsp; <strong>Plataforma:</strong> forms.cloud.microsoft</p>
+        <div style="margin-top:1rem; padding:.9rem 1rem; background:var(--blush); border-radius:.9rem;">
+          <p style="font-size:.83rem; color:var(--rose-deep); font-weight:600;">✅ Respuesta enviada correctamente</p>
+          <p style="font-size:.8rem; color:var(--muted); margin-top:.3rem;">El formulario solo admite una respuesta por persona, confirmando la participación individual de Iblin en la actividad diagnóstica del curso.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVIDAD 1 -->
+    <div class="doc-card">
+      <div class="doc-header violet">
+        <div class="doc-type">Actividad 1 — Presentación</div>
+        <div class="doc-title">Sniffing de Paquetes en Redes Wi-Fi</div>
+        <div class="doc-meta">🛡️ Seguridad en Redes Inalámbricas · Kali Linux</div>
+      </div>
+      <div class="doc-body">
+        <p>Presentación sobre <strong>sniffing de paquetes</strong> en redes Wi-Fi usando interfaz en modo promiscuo, herramientas de Kali Linux y análisis de ataques derivados.</p>
+        <p><strong>Herramientas:</strong> Wireshark · Aircrack-ng · Kali Linux</p>
+        <button class="doc-toggle-btn" onclick="toggle(this)">
+          <span>Ver contenido completo</span><span>▾</span>
+        </button>
+        <div class="doc-full">
+          <div class="doc-section">
+            <h4>¿Qué es el sniffing de paquetes?</h4>
+            <p>Utiliza una interfaz de red configurada en modo <strong>promiscuo</strong>, permitiendo que el sistema reciba todo el tráfico de la red sin importar el destino. Cada paquete es analizado, registrado y escrito en disco sin afectar a los demás equipos conectados.</p>
+          </div>
+          <div class="doc-section">
+            <h4>Entorno de la práctica</h4>
+            <ul>
+              <li><strong>Red:</strong> Wi-Fi de uso práctico</li>
+              <li><strong>Sistema operativo:</strong> Kali Linux</li>
+              <li><strong>Herramientas:</strong> Wireshark, Aircrack-ng</li>
+              <li><strong>Componentes:</strong> Router, equipo víctima, tráfico sin cifrar</li>
+            </ul>
+          </div>
+          <div class="doc-section">
+            <h4>Impacto y riesgos</h4>
+            <p>El atacante captura grupos de datos confidenciales no cifrados: información bancaria, personal y laboral. Esta información puede usarse para ejecutar ataques derivados como <strong>suplantación de DNS</strong> o <strong>inyección SQL</strong> mediante inserción de código malicioso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="pill-label">✦ Competencias técnicas</div>
+  <h2 class="section-title">Habilidades <em>adquiridas</em></h2>
+  <p class="section-sub">Herramientas y protocolos aplicados durante el curso de Seguridad en Redes Inalámbricas.</p>
+  <div class="skills-grid">
+    <div class="skill-pill">
+      <div class="skill-icon">🔍</div>
+      <div><div class="sk-name">Wireshark</div><div class="sk-lvl">Análisis forense de red</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">🔐</div>
+      <div><div class="sk-name">WPA3 / WPA2</div><div class="sk-lvl">Configuración y seguridad</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">📡</div>
+      <div><div class="sk-name">Huawei AirEngine</div><div class="sk-lvl">Administración de AP</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">🖧</div>
+      <div><div class="sk-name">VLANs</div><div class="sk-lvl">Segmentación de red</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:68%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">🐉</div>
+      <div><div class="sk-name">Kali Linux</div><div class="sk-lvl">Aircrack-ng, herramientas</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:65%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">🛡️</div>
+      <div><div class="sk-name">Portal Cautivo</div><div class="sk-lvl">Built-in Portal Server</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">💉</div>
+      <div><div class="sk-name">SQL Injection</div><div class="sk-lvl">Detección y análisis</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:60%"></div></div></div>
+    </div>
+    <div class="skill-pill">
+      <div class="skill-icon">📶</div>
+      <div><div class="sk-name">IEEE 802.11</div><div class="sk-lvl">Estándares inalámbricos</div><div class="skill-bar-wrap"><div class="skill-bar" style="width:73%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Iblin Saavedra &nbsp;·&nbsp; Seguridad en Redes Inalámbricas 2025–2026 &nbsp;·&nbsp; T.S. Ciberseguridad CS 4-2</p>
+</footer>
+
+<script>
+  function toggle(btn) {
+    const full = btn.parentElement.querySelector('.doc-full');
+    const open = full.classList.toggle('open');
+    btn.querySelector('span:first-child').textContent = open ? 'Ocultar contenido' : 'Ver contenido completo';
+    btn.querySelector('span:last-child').textContent  = open ? '▴' : '▾';
+  }
+</script>
+
+</body>
+</html>
